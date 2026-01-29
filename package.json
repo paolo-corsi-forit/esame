@@ -7,9 +7,8 @@
   "type": "commonjs",
   "main": "server.js",
   "scripts": {
-    "start": "pm2 start ecosystem.config.js",
-    "res": "pm2 restart ecosystem.config.js"
-  },
+  "start": "node server.js"
+},
   "dependencies": {
     "bcrypt": "^6.0.0",
     "cookie-session": "^2.1.1",
@@ -22,6 +21,6 @@
     "socket.io": "^4.8.3",
     "sqlite": "^5.1.1",
     "sqlite3": "^5.1.7",
-    "uuid": "^13.0.0"
+    "uuid": "^8.3.2"
   }
 }
