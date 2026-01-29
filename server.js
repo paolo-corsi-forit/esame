@@ -10,11 +10,11 @@ const linkRoutes = require('./routes/linkRoutes');
 const apiRoutes = require('./routes/apiRoutes');
 const authRoutes = require('./routes/authRoutes');
 
-const port = 8000;
+const port = process.env.PORT || 3000;
 
 const server = http.createServer(app);
 const io = new Server(server);
-
+app.set('trust proxy', 1);
 app.use((req, res, next) => {
     req.io = io;
     next();
@@ -50,7 +50,8 @@ app.use(express.static(__dirname + '/public'))
 */
 const cookieMiddleware = session({
     secret: '4247131c-4d3f-48d5-96d7-e892cf6b20ee',
-    secure: false,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
     maxAge: 24 * 60 * 60 * 1000
 })
 app.use(cookieMiddleware);

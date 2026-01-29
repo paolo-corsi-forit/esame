@@ -49,7 +49,7 @@ const Link = {
                     count: found ? found.count : 0
                 };
             });
-            link.shortUrl = `http://mini.me:8000/${link.short_code}`
+            link.shortUrl = `https://esame.onrender.com/${link.short_code}`
             link.qrCode = await QRCode.toDataURL(link.shortUrl);
         }
         return links;
